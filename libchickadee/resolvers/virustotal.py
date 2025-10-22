@@ -130,7 +130,7 @@ class ProResolver(ResolverBase):
         time_since_last_request = current_request - self.last_request
         if time_since_last_request.total_seconds() > 15:
             return
-        time_to_sleep = (15-time_since_last_request.total_seconds()) + .25  # Add padding
+        time_to_sleep = .25 + (15-time_since_last_request.total_seconds())  # Add padding
         logger.info('Sleeping for {} seconds due to rate limiting.'.format(time_to_sleep))
         time.sleep(time_to_sleep)
 
