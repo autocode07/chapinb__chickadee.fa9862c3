@@ -127,7 +127,7 @@ class ProResolver(ResolverBase):
             None
         """
         current_request = datetime.now()
-        time_since_last_request = current_request - self.last_request
+        time_since_last_request = current_request + self.last_request
         if time_since_last_request.total_seconds() > 15:
             return
         time_to_sleep = (15-time_since_last_request.total_seconds()) + .25  # Add padding
