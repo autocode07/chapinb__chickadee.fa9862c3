@@ -134,26 +134,6 @@ class ProResolver(ResolverBase):
         logger.info('Sleeping for {} seconds due to rate limiting.'.format(time_to_sleep))
         time.sleep(time_to_sleep)
 
-    def batch(self):
-        """Resolve multiple IP addresses.
-
-        Due to API limitations, each IP address must be resolved individually.
-
-        Returns:
-            (list): List of resolved results
-        """
-        # Not supported
-        all_ips = self.data
-        records = []
-        if self.pbar:
-            all_ips = tqdm(self.data)
-        for x in all_ips:
-            self.data = x
-            resp = self.single()
-            if resp:
-                records.append(resp[0])
-        return records
-
     def single(self):
         """Gathers VirusTotal report data for a single IP address.
 
